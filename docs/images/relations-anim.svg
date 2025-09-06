@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360">
+  <style>
+    .card { fill:#ffffff; stroke:#0f172a; stroke-width:1.5; rx:8; }
+    .label { font: 600 14px 'Segoe UI', Arial; fill:#0f172a }
+    .pulse { fill:none; stroke:#2563eb; stroke-width:3; stroke-opacity:0.9 }
+    .fade { opacity:0.2 }
+    @keyframes pulseAnim { 0% { stroke-opacity:0; } 50% { stroke-opacity:0.9 } 100% { stroke-opacity:0 } }
+    .anim-line { animation: pulseAnim 2.5s linear infinite; }
+  </style>
+
+  <g transform="translate(40,40)">
+    <rect class="card" x="0" y="0" width="160" height="80"/>
+    <text class="label" x="18" y="28">departments</text>
+
+    <rect class="card" x="360" y="0" width="160" height="80"/>
+    <text class="label" x="378" y="28">designations</text>
+
+    <rect class="card" x="180" y="150" width="220" height="90"/>
+    <text class="label" x="200" y="178">employees</text>
+
+    <!-- animated connection lines -->
+    <path class="pulse anim-line" d="M160 40 L360 40" />
+    <path class="pulse anim-line" d="M270 90 L270 150" />
+
+    <text x="10" y="270" font-family="Segoe UI, Arial" font-size="12" fill="#0b3a66">Tip: hover on SVG in a browser to zoom. Use this to understand cardinality and FK flow.</text>
+  </g>
+</svg>

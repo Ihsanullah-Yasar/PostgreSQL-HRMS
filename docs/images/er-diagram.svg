@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+  <style>
+    .box { fill:#f8f9fb; stroke:#2b6cb0; stroke-width:2; rx:8; }
+    .title { font: 600 16px/1.2 'Segoe UI', Arial; fill:#0b3a66 }
+    .field { font: 13px/1.2 'Segoe UI', Arial; fill:#243746 }
+    .line { stroke:#6b7280; stroke-width:2 }
+    .note { font: 12px 'Segoe UI', Arial; fill:#1f2937 }
+  </style>
+
+  <!-- departments -->
+  <rect class="box" x="60" y="60" width="260" height="110"/>
+  <text class="title" x="80" y="85">departments</text>
+  <text class="field" x="80" y="105">id (PK)</text>
+  <text class="field" x="80" y="125">code</text>
+  <text class="field" x="80" y="145">name (JSONB)</text>
+
+  <!-- designations -->
+  <rect class="box" x="420" y="60" width="260" height="110"/>
+  <text class="title" x="440" y="85">designations</text>
+  <text class="field" x="440" y="105">id (PK)</text>
+  <text class="field" x="440" y="125">department_id (FK)</text>
+  <text class="field" x="440" y="145">title (JSONB)</text>
+
+  <!-- employees -->
+  <rect class="box" x="240" y="230" width="360" height="150"/>
+  <text class="title" x="260" y="255">employees</text>
+  <text class="field" x="260" y="275">id (PK), employee_code</text>
+  <text class="field" x="260" y="295">department_id (FK), designation_id (FK)</text>
+  <text class="field" x="260" y="315">reporting_manager_id (self FK)</text>
+
+  <!-- attendance -->
+  <rect class="box" x="660" y="220" width="360" height="100"/>
+  <text class="title" x="680" y="245">attendance</text>
+  <text class="field" x="680" y="265">id (PK), employee_id (FK)</text>
+  <text class="field" x="680" y="285">attendance_date, check_in/out, status</text>
+
+  <!-- leave -->
+  <rect class="box" x="660" y="360" width="360" height="120"/>
+  <text class="title" x="680" y="385">leave_applications</text>
+  <text class="field" x="680" y="405">id (PK), employee_id (FK)</text>
+  <text class="field" x="680" y="425">leave_type_id (FK), start_date, end_date</text>
+
+  <!-- payroll -->
+  <rect class="box" x="60" y="360" width="260" height="120"/>
+  <text class="title" x="80" y="385">payroll</text>
+  <text class="field" x="80" y="405">id (PK), employee_id (FK)</text>
+  <text class="field" x="80" y="425">pay_period, gross, net, tax</text>
+
+  <!-- relationships -->
+  <line class="line" x1="320" y1="170" x2="420" y2="115"/>
+  <line class="line" x1="320" y1="190" x2="420" y2="190"/>
+  <line class="line" x1="420" y1="170" x2="320" y2="230" />
+  <line class="line" x1="600" y1="305" x2="660" y2="260" />
+  <line class="line" x1="600" y1="330" x2="660" y2="380" />
+  <line class="line" x1="240" y1="305" x2="320" y2="305" />
+
+  <!-- legend -->
+  <text class="note" x="940" y="40">Quick legend: PK = Primary Key, FK = Foreign Key</text>
+</svg>

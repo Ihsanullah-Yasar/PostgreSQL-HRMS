@@ -1,0 +1,6 @@
+# Ignore node_modules, environment files, and build outputs
+node_modules/
+.env
+/dist
+/build
+*.log
